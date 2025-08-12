@@ -10,7 +10,8 @@ export const SummaryTax = ({ summaryData, formatCurrency }) => {
       <div className="summary-tax-container">
         {/* Invoice Summary */}
         <div className="summary-box invoice-summary">
-          <div className="summary-header">Invoice Summary</div>
+          <div className="summary-box-upper">
+            <div className="summary-header">Invoice Summary</div>
           <div className="summary-content">
             <table className="invoice-summary-table">
               <tbody>
@@ -61,38 +62,45 @@ export const SummaryTax = ({ summaryData, formatCurrency }) => {
               <strong>₹ {formatCurrency(summaryData.grandTotal)}</strong>
             </div>
 
-            {/* In Words */}
+            
+          </div>
+          </div>
+
+          {/* In Words */}
             <div className="in-words internal">
               {convertToWords(summaryData.grandTotal)}
             </div>
-          </div>
         </div>
 
         {/* Tax Summary */}
         <div className="summary-box right-side">
-          <div className="summary-header">Tax Summary</div>
-          <table className="tax-table">
-            <thead>
-              <tr>
-                <th>Tax Rate</th>
-                <th>Taxable</th>
-                <th>CGST</th>
-                <th>SGST</th>
-                <th>Total Tax</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>12%</td>
-                <td>
-                  {formatCurrency(summaryData.subtotal - summaryData.discount)}
-                </td>
-                <td>{formatCurrency(summaryData.cgst)}</td>
-                <td>{formatCurrency(summaryData.sgst)}</td>
-                <td>{formatCurrency(summaryData.cgst + summaryData.sgst)}</td>
-              </tr>
-            </tbody>
-          </table>
+          <div className="summary-box-upper">
+            <div className="summary-header">Tax Summary</div>
+            <div className="summary-content">
+              <table className="tax-table">
+                <thead>
+                  <tr>
+                    <th>Tax Rate</th>
+                    <th>Taxable</th>
+                    <th>CGST</th>
+                    <th>SGST</th>
+                    <th>Total Tax</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>12%</td>
+                    <td>
+                      {formatCurrency(summaryData.subtotal - summaryData.discount)}
+                    </td>
+                    <td>{formatCurrency(summaryData.cgst)}</td>
+                    <td>{formatCurrency(summaryData.sgst)}</td>
+                    <td>{formatCurrency(summaryData.cgst + summaryData.sgst)}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
 
           {/* Bank + QR Box*/}
           <div className="bank-qr-box">
