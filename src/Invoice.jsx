@@ -111,11 +111,13 @@ const Invoice = () => {
 
   return (
     <div className="invoice-container">
-      {/* Header */}
+      <div className="upper-two-comp">
+        {/* Header */}
       <Header />
       <hr />
       {/* Invoice Meta */}
       <InvoiceMeta />
+      </div>
       <hr />
       {/* Billing Section */}
       <BillingSection />
