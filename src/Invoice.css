@@ -418,6 +418,7 @@ body {
   border-collapse: collapse;
   font-size: 13px;
   margin-top: 0;
+  border: none;
 }
 
 .tax-table th,
@@ -432,6 +433,21 @@ body {
   color: #004080;
   font-weight: 600;
 }
+
+.tax-table th:first-child,
+.tax-table td:first-child {
+  border-left: none;
+}
+
+.tax-table th:last-child,
+.tax-table td:last-child {
+  border-right: none;
+}
+
+.tax-table tr:last-child td {
+  border-bottom: none;
+}
+
 
 /* Bank + QR Section */
 .bank-qr-section {
